@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Task Manager — Demo UI</title>
+
+  <!-- Bootstrap CSS (CDN) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="styles.css" rel="stylesheet">
+
+</head>
+<body class="bg-light">
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+  <div class="container">
+    <a class="navbar-brand" href="#">Task Manager</a>
+    <div class="d-flex gap-2">
+      <button id="btnShowLogin" class="btn btn-outline-light btn-sm">Login</button>
+      <button id="btnShowRegister" class="btn btn-outline-light btn-sm">Register</button>
+      <button id="btnLogout" class="btn btn-light btn-sm d-none">Logout</button>
+    </div>
+  </div>
+</nav>
+
+<div class="container my-4">
+  <div class="row">
+    <div class="col-md-4">
+      <!-- Create Task Card -->
+      <div class="card shadow-sm mb-3">
+        <div class="card-body">
+          <h5 class="card-title">Create Task</h5>
+          <div class="mb-3">
+            <input id="titleInput" class="form-control" placeholder="Title">
+          </div>
+          <div class="mb-3">
+            <textarea id="descInput" class="form-control" placeholder="Description" rows="3"></textarea>
+          </div>
+          <button id="createBtn" class="btn btn-primary w-100">Create (requires login)</button>
+        </div>
+      </div>
+
+      <!-- Search & Filter -->
+      <div class="card shadow-sm">
+        <div class="card-body">
+          <h6>Search & Filter</h6>
+          <input id="searchInput" class="form-control mb-2" placeholder="Search by title...">
+          <div class="d-flex gap-2">
+            <select id="filterSelect" class="form-select">
+              <option value="">All</option>
+              <option value="true">Completed</option>
+              <option value="false">Incomplete</option>
+            </select>
+            <button id="searchBtn" class="btn btn-outline-primary">Apply</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="col-md-8">
+      <!-- Tasks List -->
+      <div class="card shadow-sm mb-3">
+        <div class="card-body">
+          <h5 class="card-title d-flex justify-content-between align-items-center">
+            <span>Tasks</span>
+            <small class="text-muted" id="statusText">Not logged in</small>
+          </h5>
+
+          <div id="tasksContainer" class="list-group mb-3">
+            <!-- tasks injected here -->
+          </div>
+
+          <nav>
+            <ul id="pagination" class="pagination justify-content-center"></ul>
+          </nav>
+        </div>
+      </div>
+
+      <!-- Info / Docs -->
+      <div class="card shadow-sm">
+        <div class="card-body">
+          <h6>Tips</h6>
+          <ul>
+            <li>Register or login to create, delete or update tasks.</li>
+            <li>Use search and filter to find tasks quickly.</li>
+            <li>Pagination loads 6 items per page by default.</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- Login/Register Modal -->
+<div class="modal fade" id="authModal" tabindex="-1">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <form id="authForm">
+        <div class="modal-header">
+          <h5 id="authTitle" class="modal-title">Login</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <div id="registerFields" class="d-none">
+            <input id="emailInput" class="form-control mb-2" placeholder="Email (optional)">
+          </div>
+          <input id="usernameInput" class="form-control mb-2" placeholder="Username" required>
+          <input id="passwordInput" type="password" class="form-control mb-2" placeholder="Password" required>
+        </div>
+        <div class="modal-footer">
+          <button type="submit" id="authSubmit" class="btn btn-primary">Submit</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- Bootstrap JS (CDN) -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
